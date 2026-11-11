@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
-
-from networkx import predecessor
-from mpmath import sec
 class Node:
   def __init__(self, data):
     self.data = data
     self.next_node = None
-
 
 class LinkedList:
   def __init__(self):
