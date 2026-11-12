@@ -24,6 +24,11 @@ class LinkedList:
     self.len += 1
     return
 
+  def build(self, iter):
+    for data in iter:
+      self.append(data)
+    return
+
   # O(n), no rebuild, if O(1) index = 0  or index = len 
   def insertat(self, data, index):
     if self.len < index:
@@ -51,7 +56,7 @@ class LinkedList:
     if self.head is None:
       self.head = new_node
       self.tail = self.head
-      sefl.len = 1
+      self.len = 1
       return
 
     temp_node = self.head
@@ -128,8 +133,22 @@ class LinkedList:
     self.len -= 1
      
     return target_node.data
+
+  def clear(self):
+    self.head = None
+    self.tail = None
+    self.len = 0
+
+  def __iter__(self):
+    node = self.head
+    for _ in range(self.len):
+      yield node.data
+      node = node.next_node
   
   def __str__(self):
+    if self.head is None:
+      return "->"
+     
     ll_rep = str(self.head.data) # first node
     start = self.head.next_node # next node
     
@@ -137,41 +156,3 @@ class LinkedList:
       ll_rep += f" -> {start.data}"
       start = start.next_node
     return ll_rep
-  
-if __name__ == "__main__":
-  ll = LinkedList()
-  for i in range(1, 11):
-    ll.append(i)
-
-  print(ll)
-  print("len:", ll.len)
-
-  print("op: InsertAt")
-  ll.insertat(0, 0)
-  print(ll)
-  print("len", ll.len, "\n")
-
-  print("op: push")
-  ll.push(-1)
-  print(ll)
-  print("len", ll.len, "\n")
-
-  print("op: left pop")
-  rm_node = ll.lpop()
-  print(ll)
-  print("len", ll.len)
-  print("removed node", rm_node, "\n")
-
-  print("op: right pop")
-  rm_n = ll.rpop()
-  print(ll)
-  print("len", ll.len)
-  print("removed node", rm_n, "\n")
-
-  print("op: DeleteAt")
-  r_n = ll.deleteat(3)
-  print(ll)
-  print("len", ll.len)
-  print("removed node", r_n)
-  
-
