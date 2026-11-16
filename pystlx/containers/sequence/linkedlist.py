@@ -104,7 +104,7 @@ class LinkedList:
       self.head = None
       self.tail = None
       self.len = 0
-      return removed_node.data
+      return target_node.data
 
     target_node = self.head
     self.head = self.head.next_node
@@ -114,13 +114,15 @@ class LinkedList:
 
   # O(n) to delete at index (we need both predecessor and successor)
   def deleteat(self, index):
-    if index == 0:
-      self.lpop()
-      return
-    elif index == self.len:
-      self.rpop()
-      return
+    if index < 0 or index >= self.len:
+      raise IndexError("Index out of range")
 
+    if index == 0:
+      return self.lpop()
+      
+    elif index == self.len - 1:
+      return self.rpop()
+      
     predecessor = self.head
     for _ in range(index - 1):
       predecessor = predecessor.next_node

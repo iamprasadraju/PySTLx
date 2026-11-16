@@ -1,6 +1,6 @@
 import unittest
 
-from pystlx.linear import LinkedList
+from pystlx.containers.sequence import LinkedList
 
 
 class TestLinkedList(unittest.TestCase):

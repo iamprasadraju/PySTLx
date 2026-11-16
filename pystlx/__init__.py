@@ -1,8 +1,6 @@
-from pystlx import linear
-from pystlx import nonlinear
+from pystlx.containers import sequence
 
 
 __all__ = [
-  "linear"
-  "nonlinear"
+  "sequence",
 ]
