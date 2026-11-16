@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="logo.svg", width="55%">
+  <img src="logo.svg">
 </div>
