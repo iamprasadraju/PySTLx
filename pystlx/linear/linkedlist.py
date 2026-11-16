@@ -53,7 +53,7 @@ class LinkedList:
   # O(1) insert at first(head)
   def push(self, data):
     new_node = Node(data)
-    if self.head is None:
+    if self.head is None and self.len == 0:
       self.head = new_node
       self.tail = self.head
       self.len = 1
@@ -79,7 +79,7 @@ class LinkedList:
       self.head = None
       self.tail = None
       self.len = 0
-      return removed_node.dara
+      return removed_node.data
     
     second_last_node = self.head 
     for _ in range(self.len - 2):
@@ -108,7 +108,6 @@ class LinkedList:
 
     target_node = self.head
     self.head = self.head.next_node
-    self.tail = self.head
     self.len -= 1
     return target_node.data
 
