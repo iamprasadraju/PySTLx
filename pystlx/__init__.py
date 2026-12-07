@@ -1,6 +1,7 @@
-from pystlx.containers import sequence
-
+from pystlx import containers
+from pystlx import algorithms
 
 __all__ = [
-  "sequence",
+  "containers",
+  "algorithms",
 ]
