@@ -145,6 +145,8 @@ class LinkedList:
     for _ in range(self.len):
       yield node.data
       node = node.next_node
+
+  def __len__(self): return self.len
   
   def __str__(self):
     if self.head is None:

@@ -1,3 +1,5 @@
+from typing import Any
+
 class GTNode:
   def __init__(self, data = None):
     self.data = data
@@ -27,17 +29,24 @@ class GTNode:
 
 
 class GeneralTree:
-  def __init__(self, root_value = None):
-    self._root = GTNode(root_value) # empty init
+  def __init__(self, root_value):
+    self._root = GTNode(root_value)
     self.len = 1
+    self.size = 1
 
   @property
-  def root(self):
+  def root(self) ->  Any:
     return self._root.data if self._root else None
 
-  # TODO: rename to add_child
-  def attach(self, parent: GTNode, child: GTNode) -> None:
+  
+  # TODO: add support for list (add mutiple childs)
+  def add_child(self, parent: GTNode, child: GTNode) -> None:
+
+    # cheack wheather it has first child node
+    # if it has, node added as sibling, if not, added as child node.
+    # this is the part, where i understand memory layout of tree, and how online diagrams fools us.
     if parent.first_child is None:
+      
       parent.first_child = child
       self.len += 1
       
@@ -49,26 +58,43 @@ class GeneralTree:
       current_node.next_sibling = child
 
   # return all childs to a node    
-  def children(self, parent: GTNode) -> Tuple:
-    parent_value = parent.data
+  def children(self, parent: GTNode) -> tuple[Any, list[Any]]:
+    children = []
+    node = parent.first_child
     
-    start_node = parent.first_child
-    childs = []
-    
-    while start_node is not None:
-      childs.append(start_node.data)
-      start_node = start_node.next_sibling
+    while node is not None:
+      children.append(node.data)
+      node = node.next_sibling
 
-    return parent_value, childs   
+    return parent.data, children
 
+  # =====================
+  #     Search
+  # =====================
 
-  def __len__(self):
-    return self.len 
+  def find(self, data): # O(n)
+    node = self._root
+
+    # fix: search all nodes instead of first child nodes
+    while node is not None:
+      # print(node.data) 
+      if node.data == data:
+        return True
+      node = node.first_child
+
+    return None
+       
+  @property
+  def is_empty(self) -> bool:
+    return True if self._root.data is None else False
+
+  def __len__(self) -> int:
+    return self.len# if it has node added as sibling, if not added as no 
 
 
 if __name__ == "__main__":
   t = GeneralTree('a')
-  print(t.root)
+  print(t.is_empty)
 
 
   n1 = GTNode('b')
@@ -76,10 +102,10 @@ if __name__ == "__main__":
   n3 = GTNode('d')
   n4 = GTNode('e')
 
-  t.attach(t._root, n1)
-  t.attach(t._root, n2)
-  t.attach(n2, n3)
-  t.attach(n2, n4)
+  t.add_child(t._root, n1)
+  t.add_child(t._root, n2)
+  t.add_child(n2, n3)
+  t.add_child(n2, n4)
 
   c = t.children(n2)
   print(c)
@@ -88,3 +114,6 @@ if __name__ == "__main__":
   print(root_child)
 
   print(t._root)
+
+
+  print(t.find("e"))
