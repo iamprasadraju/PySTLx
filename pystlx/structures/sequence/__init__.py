@@ -1,4 +1,4 @@
-from pystlx.containers.sequence.linkedlist import LinkedList
+from pystlx.structures.sequence.linkedlist import LinkedList
 
 
 __all__ = [

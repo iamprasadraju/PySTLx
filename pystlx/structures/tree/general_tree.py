@@ -11,10 +11,10 @@ class GTNode:
 
 class GeneralTree:
   def __init__(self, root_value):
-    self.root = GTNode(root_value)
+    self.root_node = GTNode(root_value)
     self.height = 0
     self.size = 1
- 
+
   # TODO: add support for list (add mutiple childs)
   def add_child(self, parent: GTNode, child: Any | GTNode) -> None:
     if not isinstance(child, GTNode): child = GTNode(child)
@@ -38,10 +38,10 @@ class GeneralTree:
   #       Traversal
   # ========================
 
-  # return all childs to a node    
+  # return all childs to a node
   def children(self, parent: GTNode) -> Iterator[GTNode]:
     node = parent.first_child
-    
+
     while node is not None:
       yield node
       node = node.next_sibling
@@ -58,22 +58,22 @@ class GeneralTree:
     def search(node: GTNode) -> GTNode | None:
       if node.data == data:
         return node
-      
+
       for child in self.children(node):
         result = search(child)
         if result is not None:
           return result
 
       return None
-    return search(self.root)
-       
-  @property
-  def is_empty(self) -> bool:
-    return True if self._root.data is None else False
+    return search(self.root_node)
 
   @property
-  def root_value(self) ->  Any:
-    return self.root.data if self.root else None
+  def is_empty(self) -> bool:
+    return True if self.root_node.data is None else False
+
+  @property
+  def root(self) ->  Any:
+    return self.root_node.data if self.root_node else None
 
   def __len__(self) -> int:
     return self.size
@@ -99,12 +99,12 @@ class GeneralTree:
     return "\n".join(lines)
 
   def __str__(self):
-    return self.view_tree(self.root)
-    
-  
+    return self.view_tree(self.root_node)
+
+
 if __name__ == "__main__":
   t = GeneralTree('a')
-  # print(t.is_empty)
+  print(t.is_empty)
 
 
   n1 = GTNode('b')
@@ -112,17 +112,17 @@ if __name__ == "__main__":
   n3 = GTNode('d')
   n4 = GTNode('e')
 
-  t.add_child(t.root, n1)
-  t.add_child(t.root, n2)
+  t.add_child(t.root_node, n1)
+  t.add_child(t.root_node, n2)
   t.add_child(n2, n3)
   t.add_child(n2, n4)
 
   c = t.children(n2)
   print(type(c))
 
-  e = t.root_value
+  e = t.root
   print(e)
-  
+
   i = [child for child in t.children(n2)]
   print(i)
 
